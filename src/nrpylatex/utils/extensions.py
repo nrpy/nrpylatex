@@ -4,11 +4,9 @@ import re
 from typing import Any
 
 from IPython.core.magic import Magics, line_cell_magic, magics_class
-from sympy import Function
 
 from ..parse_latex import ParsedNamespace, parse_latex
 from .exceptions import NRPyLaTeXError
-from .structures import IndexedSymbol
 
 
 class IPythonNamespace(ParsedNamespace):
@@ -38,19 +36,12 @@ class ParseMagic(Magics):
 
         try:
             sentence = line if cell is None else cell
-            parsed_result = parse_latex(sentence, reset=reset, debug=debug)
+            parsed_result = parse_latex(sentence, reset=reset, debug=debug, inject=False)
             if not isinstance(parsed_result, ParsedNamespace):
                 return parsed_result
 
             if self.shell is not None:
-                for key in parsed_result:
-                    value = getattr(parsed_result, key)
-                    if isinstance(value, IndexedSymbol):
-                        self.shell.user_ns[key] = value.structure
-                    elif isinstance(value, Function('Constant')):
-                        self.shell.user_ns[key] = value.args[0]
-                    else:
-                        self.shell.user_ns[key] = value
+                self.shell.user_ns.update(parsed_result._extracted_vars)
 
             return IPythonNamespace(parsed_result, sentence)
 

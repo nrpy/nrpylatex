@@ -29,7 +29,7 @@ classifiers = [
 jupyter = ['ipython']
 
 [dependency-groups]
-dev = ["nrpy @ https://github.com/nrpy/nrpy.git", "ruff", "mypy", "pytest"]
+dev = ["nrpy @ git+https://github.com/nrpy/nrpy.git", "ruff", "mypy", "pytest"]
 
 [project.urls]
 homepage = "https://github.com/nrpy/nrpylatex"

@@ -29,8 +29,8 @@ pip install nrpylatex
 ...         % declare coord t r theta phi
 ...         % declare G M c --const
 ...         % declare metric gDD --zeros
-...         g_{t t} &= -\left(1 - \frac{2GM}{c^2 r}\right) \\
-...         g_{r r} &=  \left(1 - \frac{2GM}{c^2 r}\right)^{-1} \\
+...         g_{t t} &= -c^2\left(1 - \frac{2GM}{c^2 r}\right) \\
+...         g_{r r} &= \left(1 - \frac{2GM}{c^2 r}\right)^{-1} \\
 ...         g_{\theta \theta} &= r^2 \\
 ...         g_{\phi \phi} &= r^2 \sin^2{\theta} \\
 ...         R^\alpha{}_{\beta \mu \nu} &= \partial_\mu \Gamma^\alpha_{\beta \nu} - \partial_\nu \Gamma^\alpha_{\beta \mu}
@@ -54,8 +54,8 @@ In [2]: %%parse_latex
     ...:     % declare coord t r theta phi
     ...:     % declare G M c --const
     ...:     % declare metric gDD --zeros
-    ...:     g_{t t} &= -\left(1 - \frac{2GM}{c^2 r}\right) \\
-    ...:     g_{r r} &=  \left(1 - \frac{2GM}{c^2 r}\right)^{-1} \\
+    ...:     g_{t t} &= -c^2\left(1 - \frac{2GM}{c^2 r}\right) \\
+    ...:     g_{r r} &= \left(1 - \frac{2GM}{c^2 r}\right)^{-1} \\
     ...:     g_{\theta \theta} &= r^2 \\
     ...:     g_{\phi \phi} &= r^2 \sin^2{\theta} \\
     ...:     R^\alpha{}_{\beta \mu \nu} &= \partial_\mu \Gamma^\alpha_{\beta \nu} - \partial_\nu \Gamma^\alpha_{\beta \mu}
